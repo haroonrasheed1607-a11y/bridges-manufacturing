@@ -1,1 +1,1 @@
-{"minimumVersion":"2.0","notes":["Print the daily Shop Floor production report from the dashboard."]}
+{"minimumVersion":"2.0","notes":["Cloudflare-hosted Bridges connects to its backend through the app's own address.","Availability checks time out and offer a Retry button when the server cannot be reached."]}
