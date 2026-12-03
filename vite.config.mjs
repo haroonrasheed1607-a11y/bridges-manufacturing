@@ -9,7 +9,11 @@ try {
   if (error.code !== "ENOENT") throw error;
 }
 export default defineConfig(({ mode }) => {
-const appConfig = resolveEnvironment({ ...loadEnv(mode, process.cwd(), "VITE_"), ...process.env });
+const env = { ...loadEnv(mode, process.cwd(), "VITE_"), ...process.env };
+const appConfig = {
+  ...resolveEnvironment(env),
+  useWorkerProxy: env.WORKERS_CI === '1' || env.BRIDGES_WORKER_BUILD === '1',
+};
 return {
   server: { allowedHosts: ['terminal.local'] },
   esbuild: { jsx: "automatic" },
